@@ -4,257 +4,340 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F.lli Toia – JM Aviation Training Center | Simulatore Airbus A320 FNPT II MCC</title>
-<meta name="claude:search" content="Sito web aziendale di un centro di addestramento aeronautico con simulatore Airbus A320 FNPT II MCC. Presenta il simulatore, i tipi di sessione, le opinioni di due comandanti e i contatti. Stile blu notte con accento azzurro, foto di cockpit e pilota, logo JM Aviation Training Center. Landing page, sito vetrina.">
 <meta name="description" content="Addestramento multi-crew su simulatore Airbus A320 FNPT II MCC certificato a Legnano (MI). Corsi MCC, APS MCC, familiarizzazione e procedure di compagnia.">
 <link rel="icon" href="assets/favicon.png">
 <style>
 @font-face{font-family:Inter;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--navy:#031235;--navy2:#0A1F4D;--blue:#2BA3EC;--blue-ink:#0A67AD;--ink:#0D1B33;--muted:#4A5A72;--line:#DDE4EE;--soft:#F4F7FB}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--navy:#061A3A;--navy2:#0B2550;--blue:#1C8FD9;--blue-l:#4DB3F2;--ink:#0B1A33;--muted:#4D5B70;--line:#DCE2EA;--soft:#F4F6F9}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 p{margin:0}
-a{color:var(--blue-ink)}
-img{max-width:100%;display:block}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-ink)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
-.btn-primary{background:var(--blue);color:var(--navy)}
-.btn-primary:hover{background:#5CBBF2}
-.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
-.btn-ghost:hover{border-color:#fff}
+img{display:block;max-width:100%}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+.btn svg{width:18px;height:18px}
+.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--navy2)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#1679BA}
+.btn-line{border:1.5px solid var(--navy);color:var(--navy);background:transparent}.btn-line:hover{background:var(--navy);color:#fff}
+.btn-white{border:1.5px solid rgba(255,255,255,.6);color:#fff;background:transparent;border-radius:999px;min-height:46px}.btn-white:hover{background:#fff;color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* header */
-header{position:sticky;top:0;z-index:10;background:rgba(3,18,53,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.brand img{width:44px;height:auto}
-.brand b{font-family:"Space Grotesk";font-size:19px;display:block;line-height:1.1}
-.brand small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A9BCD6}
-.nav nav{display:flex;gap:28px;flex-wrap:wrap}
-.nav nav a{color:#D3DEEC;text-decoration:none;font-size:15px;font-weight:600}
-.nav nav a:hover{color:#fff}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:76px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo .mark{width:46px;height:46px;background:var(--navy);display:grid;place-items:center}
+.logo .mark img{width:34px}
+.logo b{display:block;font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.1}
+.logo small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top nav{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600}
+.top nav a:hover{color:var(--blue)}
+.top .btn{min-height:46px;padding:0 20px}
 
 /* hero */
-.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.hero .bg{position:absolute;right:0;top:0;bottom:0;width:58%;background:url(assets/pilota.jpg) center/cover no-repeat}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(3,18,53,.55) 40%,rgba(3,18,53,0) 75%)}
-.hero .wrap{position:relative;padding-top:120px;padding-bottom:130px}
-.hero-text{max-width:600px;display:flex;flex-direction:column;gap:24px}
-.hero .eyebrow{color:var(--blue)}
-.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
-.hero p.lead{font-size:19px;color:#C8D5E8;max-width:520px}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;padding-top:8px}
-.badges{display:flex;gap:10px;flex-wrap:wrap}
-.badges span{font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid rgba(43,163,236,.5);color:#BFE3FA}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px;border-bottom:1px solid var(--line)}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:72px 56px 72px max(24px,calc((100vw - 1240px)/2 + 24px))}
+.hero h1{font-size:clamp(44px,6.2vw,84px)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{position:relative;background:url(assets/cockpit.jpg) center 60%/cover no-repeat;min-height:420px}
+.hero-img .tag{position:absolute;right:0;top:0;bottom:0;width:150px;background:var(--navy);color:#9DB8DC;padding:28px 22px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.7}
+.hero-img .tag b{display:block;color:#fff;font-size:15px;letter-spacing:.02em;text-transform:none;margin-bottom:6px}
 
-/* simulatore */
-section{padding:100px 0}
-.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px;align-items:center}
-.sim img{border-radius:20px;width:100%;aspect-ratio:4/5;object-fit:cover}
-.sim-text{display:flex;flex-direction:column;gap:22px}
-h2{font-size:clamp(30px,4vw,42px);font-weight:700;color:var(--ink)}
-.sim-text p{font-size:17px;color:var(--muted)}
-.points{display:grid;gap:22px;margin:8px 0 0;padding:0;list-style:none}
-.points li{display:flex;gap:16px}
-.points svg{flex:none;width:44px;height:44px;padding:10px;border-radius:12px;background:#E6F3FC;color:var(--blue-ink)}
-.points h3{font-size:18px;margin-bottom:4px}
-.points p{font-size:15px}
+/* facts */
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.fact{display:flex;gap:18px;padding:34px 24px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact svg{flex:none;width:30px;height:30px;color:var(--blue);margin-top:6px}
+.fact b{display:block;font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.fact span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.4}
 
-/* corsi */
-.corsi{background:var(--soft)}
-.head{display:flex;flex-direction:column;gap:14px;max-width:680px;margin-bottom:48px}
-.head p{color:var(--muted);font-size:17px}
-.grid{display:flex;flex-wrap:wrap;gap:20px}
-.grid .card{flex:1 1 300px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:20px}
+/* about */
+.about{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:64px;align-items:center;padding-top:110px;padding-bottom:110px}
+.about h2,.programs h2,.quotes h2,.contact h2{font-size:clamp(36px,4.6vw,60px)}
+.about .txt{display:flex;flex-direction:column;gap:24px}
+.about .txt p{font-size:17px;color:var(--muted)}
+.pillars{background:var(--navy);color:#fff;display:grid}
+.pillars div{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:30px 34px;border-bottom:1px solid rgba(255,255,255,.14)}
+.pillars div:last-child{border-bottom:0}
+.pillars .pn{grid-row:span 2;color:var(--blue-l);font-size:14px;font-weight:600;padding-top:4px}
+.pillars b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.pillars span:not(.pn){font-size:15px;color:#BFCBDD}
+
+/* programs */
+.programs .wrap{padding-top:110px;padding-bottom:110px}
+.programs .head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 64px;align-items:end;margin-bottom:48px}
+.programs .head p{font-size:17px;color:var(--muted);max-width:480px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 28px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:260px;background:#fff;transition:background .2s}
+.card:hover{background:var(--soft)}
+.card .ico{width:52px;height:52px;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue)}
+.card .ico svg{width:24px;height:24px}
+.card .n{position:absolute;top:24px;right:24px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card h3{font-size:24px;letter-spacing:-.025em;margin-top:18px}
 .card p{font-size:15px;color:var(--muted)}
-.tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:#E6F3FC;color:var(--blue-ink)}
-.note{margin-top:28px;font-size:15px;color:var(--muted)}
+.card .lbl{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--blue)}
+.note{margin-top:20px;font-size:14px;color:var(--muted)}
 
-/* testimonianze */
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
-blockquote{margin:0;padding:36px;border-radius:16px;background:var(--navy);color:#fff;display:flex;flex-direction:column;gap:20px}
-blockquote p{font-size:18px;line-height:1.55;color:#E3EBF6}
-blockquote footer{font-size:14px;color:#9FB3CF}
-blockquote footer b{display:block;color:#fff;font-size:15px}
+/* simulator dark */
+.sim{background:#000;color:#fff;position:relative;overflow:hidden}
+.sim .bg{position:absolute;inset:0;background:url(assets/pilota.jpg) right center/cover no-repeat;opacity:.9}
+.sim .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 38%,rgba(0,0,0,.2) 75%)}
+.sim .wrap{position:relative;padding-top:120px;padding-bottom:120px}
+.sim .inner{max-width:600px;display:flex;flex-direction:column;gap:26px}
+.sim h2{font-size:clamp(36px,4.6vw,60px)}
+.sim .kicker{color:var(--blue-l)}
+.sim p{font-size:17px;color:#C4CEDB}
+.sim ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.18)}
+.sim li{display:flex;gap:22px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:16px;color:#E6ECF4}
+.sim li span{color:var(--blue-l);font-size:13px;min-width:26px;padding-top:2px;font-variant-numeric:tabular-nums}
 
-/* contatti */
-.contatti{background:var(--navy);color:#fff}
-.contatti .box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:48px;align-items:center}
-.contatti h2{color:#fff}
-.contatti p{color:#C8D5E8;font-size:17px}
-.contatti .box{align-items:start}
-.contatti .logo{width:150px;margin-top:24px;opacity:.9}
-.form{background:#fff;color:var(--ink);border-radius:20px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
-.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+/* quotes */
+.quotes .wrap{padding-top:110px;padding-bottom:110px}
+.quotes .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;margin-top:48px}
+blockquote{margin:0;padding:40px;border:1px solid var(--line);display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+blockquote p{font-size:22px;line-height:1.4;letter-spacing:-.015em;font-weight:600;color:var(--ink)}
+blockquote footer{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted)}
+blockquote footer i{width:40px;height:2px;background:var(--blue)}
+blockquote footer b{color:var(--ink)}
+
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px;padding-top:110px;padding-bottom:110px}
+.contact .txt{display:flex;flex-direction:column;gap:24px}
+.contact .kicker{color:var(--blue-l)}
+.contact .txt p{font-size:17px;color:#BFCBDD}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin:8px 0 0;font-size:16px;border-top:1px solid rgba(255,255,255,.18);padding-top:24px}
+.contact dt{color:#8FA4C4;font-weight:600}
+.contact dd{margin:0}
+.form{background:#fff;color:var(--ink);padding:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.form h3{grid-column:1/-1;font-size:26px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600}
 .form .full{grid-column:1/-1}
-.form input,.form select,.form textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid #A9B7C6;border-radius:10px;min-height:48px;background:#fff;color:var(--ink);width:100%}
-.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid #B5C0CE;border-radius:0;min-height:50px;background:#fff;color:var(--ink);width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
 .form textarea{resize:vertical}
 .form .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;color:var(--muted)}
 .form .check input{width:20px;min-height:20px;height:20px;margin:2px 0 0;flex:none}
-.form button{border:0;cursor:pointer;justify-self:start}
+.form button{justify-self:start}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.info{display:flex;flex-direction:column;gap:20px}
-.info dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:16px}
-.info dt{color:#8EA6C6;font-weight:600}
-.info dd{margin:0}
-.info dd a{color:#fff}
-.site-footer{background:#020C24;color:#8EA6C6;font-size:13px;padding:28px 0}
-.site-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
-@media (max-width:760px){
-  .hero .bg{width:100%;opacity:.35}
-  .hero .wrap{padding-top:80px;padding-bottom:90px}
-  section{padding:72px 0}
-  .nav nav{gap:18px}
-  .contatti .logo{display:none}
+/* footer */
+.foot{background:#030F24;color:#8FA4C4;font-size:13.5px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center;padding-top:36px;padding-bottom:36px}
+.foot img{width:96px}
+.foot a{color:#C9D5E6}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-txt{padding:56px 24px}
+  .hero-img .tag{display:none}
+  .top nav{display:none}
+  .fact{border-right:0;border-bottom:1px solid var(--line)}
+  .about .wrap,.programs .wrap,.quotes .wrap,.contact .wrap{padding-top:72px;padding-bottom:72px}
+  .sim .wrap{padding-top:80px;padding-bottom:80px}
+  .sim .bg{opacity:.45}
+  .pillars div{padding:24px}
+  .top .btn{display:none}
+  blockquote{padding:28px}
+  .form{padding:24px}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="F.lli Toia – JM Aviation Training Center, torna su">
-      <img src="assets/logo-simbolo.png" alt="">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="F.lli Toia – JM Aviation Training Center">
+      <span class="mark"><img src="assets/logo-simbolo.png" alt=""></span>
       <span><b>F.lli Toia</b><small>JM Aviation Training Center</small></span>
     </a>
     <nav aria-label="Menu principale">
-      <a href="#simulatore">Simulatore</a>
+      <a href="#chi-siamo">Chi siamo</a>
       <a href="#addestramento">Addestramento</a>
+      <a href="#simulatore">Simulatore</a>
       <a href="#contatti">Contatti</a>
     </nav>
+    <a class="btn btn-blue" href="#contatti">Richiedi informazioni
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" aria-label="Introduzione">
-    <div class="bg" role="img" aria-label="Pilota con cuffie nel cockpit"></div>
-    <div class="wrap">
-      <div class="hero-text">
-        <p class="eyebrow">Airbus A320 · Multi-Crew Training</p>
-        <h1>Risposte allenate sotto pressione operativa.</h1>
-        <p class="lead">Simulatore Airbus A320 FNPT II MCC certificato a Legnano. Il ponte tra la scuola di volo e l’operatività in compagnia aerea.</p>
-        <div class="badges"><span>FNPT II MCC</span><span>MCC · APS MCC</span><span>CRM · TEM</span></div>
-        <div class="ctas">
-          <a class="btn btn-primary" href="#contatti">Prenota una sessione</a>
-          <a class="btn btn-ghost" href="#simulatore">Il simulatore</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="simulatore">
-    <div class="wrap sim">
-      <img src="assets/cockpit.jpg" alt="Cockpit del simulatore Airbus A320 con schermi accesi e visuale esterna" loading="lazy">
-      <div class="sim-text">
-        <p class="eyebrow">Il simulatore</p>
-        <h2>Il cockpit Airbus, fedele in ogni dettaglio.</h2>
-        <p>Il nostro A320 FNPT II MCC riproduce la filosofia del cockpit Airbus, la logica dei sistemi e le procedure, per un addestramento multi-crew orientato alla compagnia aerea.</p>
-        <ul class="points">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-            <div><h3>Scenari strutturati</h3><p>Operazioni normali, anormali e di emergenza, con briefing, disciplina delle checklist e task sharing PF/PM.</p></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
-            <div><h3>Procedure di compagnia</h3><p>Procedure standard in stile compagnia o, su richiesta, le SOP specifiche del cliente.</p></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
-            <div><h3>Prenotazione online</h3><p>Disponibilità, pagamenti, pacchetti e storico delle sessioni su una piattaforma dedicata.</p></div>
-          </li>
-        </ul>
-      </div>
+<section class="hero" aria-label="Introduzione">
+  <div class="hero-txt">
+    <p class="kicker">Airbus A320 · FNPT II MCC · Legnano</p>
+    <h1>Pronti per il cockpit di linea.</h1>
+    <p class="lead">Addestramento multi-crew su simulatore Airbus A320 certificato. Il passo che separa la scuola di volo dalla compagnia aerea.</p>
+    <div class="ctas">
+      <a class="btn btn-dark" href="#addestramento">Scopri i programmi
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-line" href="#contatti">Prenota una sessione</a>
     </div>
-  </section>
+  </div>
+  <div class="hero-img" role="img" aria-label="Cockpit del simulatore Airbus A320 con visuale esterna">
+    <div class="tag"><b>JM Aviation Training Center</b>Multi-crew<br>Airbus A320<br>Legnano (MI)</div>
+  </div>
+</section>
 
-  <section id="addestramento" class="corsi">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Addestramento</p>
-        <h2>Sessioni per piloti, istruttori e compagnie.</h2>
-      </div>
-      <div class="grid">
-        <article class="card"><span class="tag">Certificato · TRI incluso</span><h3>MCC Training</h3><p>Corso Multi-Crew Cooperation certificato e APS MCC, con istruttore TRI.</p></article>
-        <article class="card"><span class="tag">Preparazione selezioni</span><h3>A320 Generic Training</h3><p>Allenamento su procedure e manovre in vista degli assessment delle compagnie.</p></article>
-        <article class="card"><span class="tag">Primo contatto</span><h3>Familiarizzazione</h3><p>Sessioni per prendere confidenza con il cockpit e la filosofia Airbus.</p></article>
-        <article class="card"><span class="tag">Per istruttori</span><h3>Uso TRI / TRE</h3><p>Il simulatore a disposizione di istruttori ed esaminatori per le proprie sessioni.</p></article>
-        <article class="card"><span class="tag">Su misura</span><h3>Procedure di compagnia</h3><p>Addestramento con le SOP del cliente, per operatori e scuole di volo.</p></article>
-      </div>
-      <p class="note">Tariffe e disponibilità su richiesta.</p>
+<section class="facts" aria-label="In sintesi">
+  <div class="wrap">
+    <div class="fact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+      <div><b>2017</b><span>Anno di fondazione</span></div>
     </div>
-  </section>
+    <div class="fact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-7 11-3-5H2z"/></svg>
+      <div><b>A320</b><span>Cockpit Airbus fedele all’originale</span></div>
+    </div>
+    <div class="fact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div><b>FNPT II</b><span>Certificazione MCC</span></div>
+    </div>
+    <div class="fact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M15.5 14.6c3 0 6 1.5 6 4.9"/></svg>
+      <div><b>TRI</b><span>Istruttori qualificati in aula e al simulatore</span></div>
+    </div>
+  </div>
+</section>
 
-  <section aria-labelledby="t-opinioni">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Chi l’ha provato</p>
-        <h2 id="t-opinioni">Lo consigliano i comandanti.</h2>
-      </div>
-      <div class="quotes">
-        <blockquote lang="en">
-          <p>“The cockpit layout is accurate and well maintained, allowing effective familiarization with Airbus procedures.”</p>
-          <footer><b>Fabio Masini</b>Captain A350 – ITA Airways</footer>
-        </blockquote>
-        <blockquote lang="en">
-          <p>“A very effective platform for MCC and APS MCC training.”</p>
-          <footer><b>Davide Michelazzo</b>Captain A320 – Wizz Air</footer>
-        </blockquote>
-      </div>
+<section class="about" id="chi-siamo">
+  <div class="wrap">
+    <div class="txt">
+      <p class="kicker">Chi siamo</p>
+      <h2>Specializzati sull’A320, a due passi da Malpensa.</h2>
+      <p>F.lli Toia Srl gestisce dal 2017 il JM Aviation Training Center di Legnano. Ci concentriamo su una cosa sola: preparare i piloti al lavoro in equipaggio su Airbus A320, con scenari strutturati, procedure standard e istruttori qualificati.</p>
+      <div><a class="btn btn-dark" href="#contatti">Parla con noi
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-  </section>
+    <div class="pillars">
+      <div><span class="pn">01</span><b>Orientati alla linea</b><span>Briefing, callout standard, task sharing PF / PM e checklist come in compagnia.</span></div>
+      <div><span class="pn">02</span><b>Su misura</b><span>Procedure standard in stile compagnia oppure le SOP specifiche del cliente.</span></div>
+      <div><span class="pn">03</span><b>Prenotazione online</b><span>Disponibilità, pagamenti, pacchetti e storico delle sessioni su una piattaforma dedicata.</span></div>
+    </div>
+  </div>
+</section>
 
-  <section id="contatti" class="contatti">
-    <div class="wrap box">
-      <div class="info">
-        <p class="eyebrow" style="color:var(--blue)">Contatti</p>
-        <h2>Pronti al decollo?</h2>
-        <p>Scrivici per disponibilità, tariffe o un programma su misura: ti rispondiamo via email.</p>
-        <dl>
-          <dt>Sede</dt><dd>Via Cuttica 31, 20025 Legnano (MI)</dd>
-        </dl>
-        <div style="padding-top:4px">
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Cuttica+31+Legnano" target="_blank" rel="noopener">Come arrivare</a>
-        </div>
-        <img class="logo" src="assets/logo-jm.png" alt="Logo JM Aviation Training Center">
+<section class="programs" id="addestramento">
+  <div class="wrap">
+    <div class="head">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <p class="kicker">Addestramento</p>
+        <h2>Programmi per piloti, istruttori e compagnie.</h2>
       </div>
-      <form class="form" action="https://formsubmit.co/jacopomariatoia@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Nuova richiesta dal sito fratellitoia.it">
-        <input type="hidden" name="_next" value="https://fratellitoia.it/grazie.html">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>Nome e cognome<input type="text" name="nome" required autocomplete="name"></label>
-        <label>Email<input type="email" name="email" required autocomplete="email"></label>
-        <label class="full">Tipo di sessione
-          <select name="sessione">
-            <option>MCC Training</option>
-            <option>A320 Generic Training</option>
-            <option>Familiarizzazione</option>
-            <option>Uso TRI / TRE</option>
-            <option>Procedure di compagnia</option>
-            <option>Altro</option>
-          </select>
-        </label>
-        <label class="full">Messaggio<textarea name="messaggio" rows="5" required></textarea></label>
-        <label class="full check"><input type="checkbox" name="privacy" value="accettata" required> <span>Ho letto l’<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label>
-        <button class="btn btn-primary full" type="submit">Invia richiesta</button>
-      </form>
+      <p>Dal corso MCC certificato alla preparazione delle selezioni, fino all’addestramento con le procedure della vostra compagnia.</p>
     </div>
-  </section>
+    <div class="cards">
+      <article class="card"><span class="n">01 / 05</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>MCC Training</h3><p>Corso Multi-Crew Cooperation certificato e APS MCC: CRM, TEM e lavoro in equipaggio.</p><span class="lbl">Certificato · TRI incluso</span></article>
+      <article class="card"><span class="n">02 / 05</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <h3>A320 Generic Training</h3><p>Procedure, manovre e gestione del carico di lavoro in vista degli assessment delle compagnie.</p><span class="lbl">Preparazione selezioni</span></article>
+      <article class="card"><span class="n">03 / 05</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-7 11-3-5H2z"/></svg></span>
+        <h3>Familiarizzazione</h3><p>Sessioni per conoscere il cockpit, la logica dei sistemi e la filosofia Airbus.</p><span class="lbl">Primo contatto</span></article>
+      <article class="card"><span class="n">04 / 05</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+        <h3>Uso TRI / TRE</h3><p>Il simulatore a disposizione di istruttori ed esaminatori per le proprie sessioni.</p><span class="lbl">Per istruttori</span></article>
+      <article class="card"><span class="n">05 / 05</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6M4 9v6M20 9v6M9 20h6"/><rect x="8" y="8" width="8" height="8"/></svg></span>
+        <h3>Procedure di compagnia</h3><p>Addestramento con le SOP specifiche del cliente, per operatori e scuole di volo.</p><span class="lbl">Su misura</span></article>
+      <article class="card" style="background:var(--navy);color:#fff"><span class="n" style="color:#8FA4C4">→</span>
+        <h3 style="margin-top:70px">Non sai quale scegliere?</h3><p style="color:#BFCBDD">Raccontaci il tuo obiettivo e ti consigliamo il percorso giusto.</p><a class="lbl" href="#contatti" style="color:var(--blue-l)">Richiedi informazioni</a></article>
+    </div>
+    <p class="note">Tariffe e disponibilità su richiesta.</p>
+  </div>
+</section>
+
+<section class="sim" id="simulatore">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="inner">
+      <p class="kicker">Il simulatore</p>
+      <h2>Airbus A320 FNPT II MCC.</h2>
+      <p>Riproduce la filosofia del cockpit Airbus, la logica dei sistemi e le procedure. Ogni sessione segue scenari strutturati, dalle operazioni normali alle emergenze.</p>
+      <ul>
+        <li><span>01</span>Briefing strutturati e disciplina delle checklist</li>
+        <li><span>02</span>Callout standard e task sharing PF / PM</li>
+        <li><span>03</span>Criteri di avvicinamento stabilizzato</li>
+        <li><span>04</span>Threat and Error Management (TEM)</li>
+      </ul>
+      <div><a class="btn btn-white" href="#contatti">Prenota una sessione</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes" aria-labelledby="t-op">
+  <div class="wrap">
+    <p class="kicker">Chi l’ha provato</p>
+    <h2 id="t-op" style="margin-top:18px">Lo consigliano i comandanti.</h2>
+    <div class="grid">
+      <blockquote lang="en">
+        <p>“The cockpit layout is accurate and well maintained, allowing effective familiarization with Airbus procedures.”</p>
+        <footer><i></i><span><b>Fabio Masini</b> · Captain A350, ITA Airways</span></footer>
+      </blockquote>
+      <blockquote lang="en">
+        <p>“A very effective platform for MCC and APS MCC training.”</p>
+        <footer><i></i><span><b>Davide Michelazzo</b> · Captain A320, Wizz Air</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contatti">
+  <div class="wrap">
+    <div class="txt">
+      <p class="kicker">Contatti</p>
+      <h2>Pronti al decollo?</h2>
+      <p>Scrivici per disponibilità, tariffe o un programma su misura. Ti rispondiamo via email.</p>
+      <dl>
+        <dt>Sede</dt><dd>Via Cuttica 31, 20025 Legnano (MI)</dd>
+        <dt>Società</dt><dd>F.lli Toia Srl</dd>
+      </dl>
+      <div><a class="btn btn-white" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Cuttica+31+Legnano" target="_blank" rel="noopener">Come arrivare</a></div>
+    </div>
+    <form class="form" action="https://formsubmit.co/jacopomariatoia@gmail.com" method="POST">
+      <h3>Richiedi informazioni</h3>
+      <input type="hidden" name="_subject" value="Nuova richiesta dal sito fratellitoia.it">
+      <input type="hidden" name="_next" value="https://fratellitoia.it/grazie.html">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Nome e cognome<input type="text" name="nome" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label class="full">Tipo di sessione
+        <select name="sessione">
+          <option>MCC Training</option>
+          <option>A320 Generic Training</option>
+          <option>Familiarizzazione</option>
+          <option>Uso TRI / TRE</option>
+          <option>Procedure di compagnia</option>
+          <option>Altro</option>
+        </select>
+      </label>
+      <label class="full">Messaggio<textarea name="messaggio" rows="5" required></textarea></label>
+      <label class="full check"><input type="checkbox" name="privacy" value="accettata" required> <span>Ho letto l’<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label>
+      <button class="btn btn-blue full" type="submit">Invia richiesta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer">
+<footer class="foot">
   <div class="wrap">
-    <span>© <span id="y">2026</span> F.lli Toia Srl · Dal 2017 · Via Cuttica 31, Legnano (MI) · P.IVA 09885600966</span>
-    <span>JM Aviation Training Center · <a href="privacy.html" style="color:#C8D5E8">Privacy</a></span>
+    <img src="assets/logo-jm.png" alt="JM Aviation Training Center">
+    <span>© <span id="y">2026</span> F.lli Toia Srl · Dal 2017 · Via Cuttica 31, 20025 Legnano (MI) · P.IVA 09885600966</span>
+    <a href="privacy.html">Privacy</a>
   </div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
