@@ -107,6 +107,16 @@ a{color:var(--cyn)}
 .hint.off{opacity:0}
 @keyframes nudge{0%,100%{transform:translateY(6px)}50%{transform:translateY(-6px)}}
 .cap{font-family:B612M,monospace;font-size:11px;color:#8E9AA7;display:flex;justify-content:space-between;gap:10px}
+@media (min-width:961px) and (max-height:900px){
+  .hero{padding:84px 0 24px}
+  .ped{padding:12px;gap:10px}
+  .ecam{padding:8px 12px 8px}
+  .gauges{max-width:330px;margin:0 auto}
+  .quad{--qh:calc(100vh - 430px)}
+  .quadw{padding:12px 14px 12px 8px}
+  .hero h1{font-size:clamp(44px,5.4vw,76px)}
+}
+@media (min-width:961px) and (max-height:620px){.quad{--qh:180px}}
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:1fr}
   .ped{max-width:520px;width:100%;margin:0 auto}
