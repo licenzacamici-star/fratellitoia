@@ -41,7 +41,8 @@ a{color:var(--cyn)}
 .top nav a{color:#C9D3DE;text-decoration:none}
 .top nav .btn{min-height:42px;padding:0 18px;font-size:14px;color:#fff}
 .top nav a:hover{color:var(--txt)}
-@media (max-width:760px){.top nav{display:none}}
+.mcta{display:none!important}
+@media (max-width:760px){.top nav{display:none}.mcta{display:inline-flex!important}.top{background:rgba(5,11,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}.top .wrap{min-height:62px}.logo img{width:34px}.logo b{font-size:16px}.logo small{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -55,6 +56,7 @@ a{color:var(--cyn)}
       <a href="#contatti">Contatti</a>
       <a class="pb sm" href="#contatti"><span class="lg">Richiedi informazioni</span><span class="lt">ON</span></a>
     </nav>
+    <a class="pb sm mcta" href="#contatti"><span class="lg">Prenota</span><span class="lt">ON</span></a>
   </div>
 </header>
 
@@ -90,7 +92,7 @@ a{color:var(--cyn)}
 .scale button.on{color:var(--grn)}
 .scale button.on::after{background:var(--grn)}
 .scale button:focus-visible{outline:2px solid var(--cyn)}
-.quad{--qh:330px;position:relative;height:var(--qh);touch-action:none;user-select:none;-webkit-user-select:none;z-index:1}
+.quad{--qh:330px;position:relative;height:var(--qh);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;z-index:1}
 .slot{position:absolute;top:-6px;bottom:-4px;width:8px;margin-left:-4px;background:#050607;border-radius:4px;box-shadow:inset 0 1px 4px #000,0 0 0 1px #2A3138}
 .tick{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.07)}
 .levers{position:absolute;inset:0}
@@ -111,9 +113,16 @@ a{color:var(--cyn)}
 }
 @media (min-width:961px) and (max-height:620px){.quad{--qh:170px}}
 @media (max-width:960px){
-  .hero .wrap{grid-template-columns:1fr}
-  .ped{max-width:520px;width:100%;margin:0 auto}
-  .quad{--qh:270px}
+  .hero{padding:90px 0 48px;min-height:0}
+  .hero .wrap{grid-template-columns:1fr;row-gap:22px}
+  .hero .txt{display:contents}
+  .hero .txt>*{order:1}
+  .hero .ped{order:2;max-width:520px;width:100%;margin:6px auto 0}
+  .hero .navk{order:3;margin-top:8px!important}
+  .hero .legend{order:4;margin-top:-6px!important;max-width:none}
+  .hero .ctas .pb{flex:1 1 160px}
+  .quad{--qh:250px}
+  .k{width:21%;margin-left:-10.5%;height:40px;top:-20px}
 }
 
 /* cockpit push-buttons */
@@ -137,8 +146,8 @@ a{color:var(--cyn)}
       <p class="kick"><b>JM Aviation Training Center</b> · Legnano (MI)</p>
       <h1>Addestramento multi-crew su Airbus A320.</h1>
       <p class="lead">Simulatore FNPT II MCC certificato per corsi MCC e APS MCC, preparazione alle selezioni e addestramento con le procedure di compagnia.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="pb lit" href="#contatti"><span class="lg">Richiedi informazioni</span><span class="lt">BOOK</span></a><a class="pb" href="#addestramento"><span class="lg">I programmi</span><span class="lt">SELECT</span></a></div>
-      <p class="kick" style="margin-top:10px">Naviga con le manette o scegli una sezione</p>
+      <div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap"><a class="pb lit" href="#contatti"><span class="lg">Richiedi informazioni</span><span class="lt">BOOK</span></a><a class="pb" href="#addestramento"><span class="lg">I programmi</span><span class="lt">SELECT</span></a></div>
+      <p class="kick navk" style="margin-top:10px">Naviga con le manette o scegli una sezione</p>
       <div class="legend" role="group" aria-label="Sezioni del sito" style="margin-top:-12px">
         <button type="button" data-go="1"><span>CRZ</span>Il simulatore</button>
         <button type="button" data-go="2"><span>CLB</span>Programmi</button>
@@ -437,7 +446,7 @@ function go(i,nav){
   tween=requestAnimationFrame(step);
   if(nav&&i>0)goT=setTimeout(()=>document.querySelector(D[i].sec).scrollIntoView({behavior:RM?'auto':'smooth'}),RM?0:1100);
 }
-quad.addEventListener('pointerdown',e=>{if(!e.target.closest('.k'))return;drag=true;touch();clearTimeout(goT);cancelAnimationFrame(tween);quad.setPointerCapture(e.pointerId);e.preventDefault()});
+quad.addEventListener('pointerdown',e=>{drag=true;touch();clearTimeout(goT);cancelAnimationFrame(tween);quad.setPointerCapture(e.pointerId);e.preventDefault();if(!e.target.closest('.k')){const r=quad.getBoundingClientRect();p=Math.max(D[3].y,Math.min(D[0].y,(e.clientY-r.top)/r.height));render()}});
 quad.addEventListener('pointermove',e=>{if(!drag)return;const r=quad.getBoundingClientRect();let q=(e.clientY-r.top)/r.height;q=Math.max(D[3].y,Math.min(D[0].y,q));const i=near(q);if(Math.abs(D[i].y-q)<.03)q=D[i].y;p=q;render()});
 const end=()=>{if(!drag)return;drag=false;go(near(p),true)};
 quad.addEventListener('pointerup',end);quad.addEventListener('pointercancel',end);
