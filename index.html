@@ -126,6 +126,16 @@ a{color:var(--cyn)}
 }
 
 
+
+/* A320 navigation display */
+.nd{margin:6px 0 0;max-width:470px}
+.nd a{display:block;background:#000;border:12px solid #1B1F24;border-radius:8px;box-shadow:0 0 0 1px #3A434D,0 18px 40px rgba(0,0,0,.5),inset 0 0 40px rgba(77,179,242,.05);transition:box-shadow .2s}
+.nd a:hover,.nd a:focus-visible{box-shadow:0 0 0 1px var(--cyn),0 18px 40px rgba(0,0,0,.5),0 0 24px rgba(77,179,242,.25)}
+.nd svg{display:block;width:100%;height:auto}
+.nd text{font-family:B612M,monospace}
+.nd figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font:12px B612M,monospace;color:var(--muted)}
+.nd figcaption span:last-child{color:var(--cyn)}
+
 /* Airbus overhead push-buttons */
 .ab{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:9px;min-width:210px;padding:12px 22px 14px;background:linear-gradient(180deg,#5A6C7D,#4A5A6A);border:1px solid #2C3843;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.45);text-decoration:none;cursor:pointer}
 .ab::before,.ab::after{content:"";position:absolute;top:7px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9AA6B2,#3C4753);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
@@ -343,7 +353,12 @@ blockquote footer b{color:var(--txt);font-weight:700}
         <dt>SEDE</dt><dd>Via Cuttica 31, 20025 Legnano (MI)</dd>
         <dt>SOCIETÀ</dt><dd>F.lli Toia Srl · dal 2017</dd>
       </dl>
-      <div><a class="pb amb" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Cuttica+31+Legnano" target="_blank" rel="noopener"><span class="lg">Come arrivare</span><span class="lt">NAV</span></a></div>
+      <figure class="nd">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Cuttica+31,+20025+Legnano+MI" target="_blank" rel="noopener" aria-label="Come arrivare: apri le indicazioni stradali per Via Cuttica 31, Legnano, su Google Maps">
+          <svg id="nd" viewBox="0 0 400 380" role="img" aria-label="Navigation display: Legnano a circa 15 km da Malpensa, rotta 104 gradi"></svg>
+        </a>
+        <figcaption><span>ND · ARC 20 NM</span><span>Tocca il display per le indicazioni stradali ↗</span></figcaption>
+      </figure>
     </div>
     <form class="form" action="https://formsubmit.co/jacopomariatoia@gmail.com" method="POST">
       <p class="ttl">Richiesta informazioni</p>
@@ -475,6 +490,46 @@ levers.addEventListener('keydown',e=>{const i=near(p);
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go,true)));
 addEventListener('resize',place);
 render();
+
+
+/* navigation display */
+(function(){
+  const S=document.getElementById('nd');if(!S)return;
+  const HDG=104,CX=200,CY=318,R=248,RNG=20,G='#3DDC84',W='#F4F7FA',C='#4DB3F2',M='#FF5CF0',Y='#FFD43B',GR='#8E9AA7';
+  const P=(nm,brg)=>{const a=(brg-HDG)*Math.PI/180,r=nm/RNG*R;return[CX+r*Math.sin(a),CY-r*Math.cos(a)]};
+  const T=(x,y,txt,f,sz,anc,w)=>{const t=el('text',{x,y,fill:f,'font-size':sz,'text-anchor':anc||'start','font-weight':w||400},S);t.textContent=txt;return t};
+  const arcPt=(rel,r)=>{const a=rel*Math.PI/180;return[CX+r*Math.sin(a),CY-r*Math.cos(a)]};
+  const a0=arcPt(-52,R),a1=arcPt(52,R);
+  el('path',{d:`M${a0[0]} ${a0[1]}A${R} ${R} 0 0 1 ${a1[0]} ${a1[1]}`,fill:'none',stroke:W,'stroke-width':2},S);
+  const h0=arcPt(-52,R/2),h1=arcPt(52,R/2);
+  el('path',{d:`M${h0[0]} ${h0[1]}A${R/2} ${R/2} 0 0 1 ${h1[0]} ${h1[1]}`,fill:'none',stroke:W,'stroke-width':1.2,'stroke-dasharray':'6 7',opacity:.75},S);
+  T(h0[0]-4,h0[1]+4,'10',C,13,'end');
+  for(let d=Math.ceil((HDG-52)/5)*5;d<=HDG+52;d+=5){
+    const rel=d-HDG,big=d%10===0,o=arcPt(rel,R),i=arcPt(rel,R-(big?14:8));
+    el('line',{x1:o[0],y1:o[1],x2:i[0],y2:i[1],stroke:W,'stroke-width':1.6},S);
+    if(big&&Math.abs(rel)<=48){const l=arcPt(rel,R-30);T(l[0],l[1]+5,String(Math.round(((d%360)+360)%360/10)),W,d%30===0?18:13,'middle')}
+  }
+  el('path',{d:`M${CX} ${CY-R-14}L${CX} ${CY-R+16}`,stroke:Y,'stroke-width':4},S);
+  /* route */
+  const to=P(8.33,104.2);
+  el('line',{x1:CX,y1:CY,x2:to[0],y2:to[1],stroke:G,'stroke-width':2.6},S);
+  /* other waypoints */
+  [['GALLARATE',3.38,58.5,'end'],['BUSTO A.',5.41,102,'end'],['SARONNO',13.19,91.5,'end']].forEach(([n,d,b,anc])=>{
+    const q=P(d,b);el('path',{d:`M${q[0]} ${q[1]-6}L${q[0]+6} ${q[1]}L${q[0]} ${q[1]+6}L${q[0]-6} ${q[1]}Z`,fill:'none',stroke:M,'stroke-width':1.6},S);
+    T(q[0]+(anc==='end'?-11:11),q[1]+5,n,M,12,anc)});
+  /* TO waypoint */
+  el('path',{d:`M${to[0]} ${to[1]-8}L${to[0]+8} ${to[1]}L${to[0]} ${to[1]+8}L${to[0]-8} ${to[1]}Z`,fill:'none',stroke:W,'stroke-width':2.2},S);
+  T(to[0]+13,to[1]+5,'TOIA',W,15,'start',700);
+  T(to[0]+13,to[1]+21,'LEGNANO',GR,11);
+  /* airport origin */
+  T(CX-18,CY+30,'LIMC',M,13,'end');
+  /* aircraft symbol */
+  el('path',{d:`M${CX} ${CY-14}L${CX} ${CY+16}M${CX-22} ${CY}L${CX+22} ${CY}M${CX-8} ${CY+13}L${CX+8} ${CY+13}`,stroke:Y,'stroke-width':4,'stroke-linecap':'round',fill:'none'},S);
+  /* corners */
+  T(14,24,'GS',W,12);T(38,24,'---',G,15);T(14,44,'FROM',W,12);T(58,44,'LIMC',G,15);T(14,62,'MALPENSA',GR,11);
+  T(386,24,'TOIA',W,15,'end',700);T(386,44,'104°',G,15,'end');T(386,64,'8.3NM',G,15,'end');T(386,82,'≈15 KM',C,12,'end');
+  T(14,366,'ARC',G,13);T(386,350,'VIA CUTTICA 31',W,12,'end');T(386,368,'20025 LEGNANO MI',GR,11,'end');
+})();
 
 const sel=document.getElementById('sessione');
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{sel.value=a.dataset.pick}));
