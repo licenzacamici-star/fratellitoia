@@ -13,7 +13,7 @@
 @font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:B612M;src:url(assets/fonts/b612-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:B612M;src:url(assets/fonts/b612-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--bg:#04070B;--bg2:#0A1018;--line:rgba(255,255,255,.12);--txt:#E9EEF4;--muted:#9AA7B6;--grn:#22E07A;--cyn:#38D6F5;--amb:#FFB020;--wht:#F4F7FA}
+:root{--bg:#050B16;--bg2:#0B1424;--line:rgba(255,255,255,.12);--txt:#EEF2F7;--muted:#A3AFBF;--grn:#3DDC84;--cyn:#4DB3F2;--amb:#F2B84B;--wht:#F4F7FA;--acc:#2B9BE5}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -22,12 +22,12 @@ p{margin:0}
 img{display:block;max-width:100%}
 a{color:var(--cyn)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.kick{font-family:B612M,monospace;font-size:13px;letter-spacing:.08em;color:var(--cyn)}
-.kick b{color:var(--grn);font-weight:700}
+.kick{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8FA6C2}
+.kick b{color:var(--cyn);font-weight:600}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--txt);color:var(--txt);background:transparent;cursor:pointer}
 .btn:hover{background:var(--txt);color:var(--bg)}
-.btn.solid{background:var(--cyn);border-color:var(--cyn);color:#00131A}
-.btn.solid:hover{background:#7BE6FA}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.solid:hover{background:#1F86CB;border-color:#1F86CB;color:#fff}
 :focus-visible{outline:2px solid var(--cyn);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
@@ -37,8 +37,9 @@ a{color:var(--cyn)}
 .logo img{width:40px}
 .logo b{display:block;font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.1}
 .logo small{display:block;font-family:B612M,monospace;font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
-.top nav{display:flex;gap:24px;font-family:B612M,monospace;font-size:13px}
-.top nav a{color:var(--muted);text-decoration:none}
+.top nav{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600}
+.top nav a{color:#C9D3DE;text-decoration:none}
+.top nav .btn{min-height:42px;padding:0 18px;font-size:14px;color:#fff}
 .top nav a:hover{color:var(--txt)}
 @media (max-width:760px){.top nav{display:none}}
 </style>
@@ -49,9 +50,10 @@ a{color:var(--cyn)}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="F.lli Toia, torna all'inizio"><img src="assets/logo-simbolo.png" alt=""><span><b>F.lli Toia</b><small>JM AVIATION TRAINING CENTER</small></span></a>
     <nav aria-label="Menu principale">
-      <a href="#simulatore">CL · Simulatore</a>
-      <a href="#addestramento">FLX · Addestramento</a>
-      <a href="#contatti">TOGA · Contatti</a>
+      <a href="#simulatore">Simulatore</a>
+      <a href="#addestramento">Programmi</a>
+      <a href="#contatti">Contatti</a>
+      <a class="btn solid" href="#contatti">Richiedi informazioni</a>
     </nav>
   </div>
 </header>
@@ -59,19 +61,18 @@ a{color:var(--cyn)}
 <main id="top">
 
 <style>
-.hero{min-height:100vh;display:grid;align-items:center;padding:110px 0 60px;background:radial-gradient(1100px 600px at 78% 45%,#11202F 0%,var(--bg) 70%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;align-items:center;width:100%}
+.hero{min-height:100vh;display:grid;align-items:center;padding:110px 0 60px;background:linear-gradient(90deg,rgba(5,11,22,.96) 0%,rgba(5,11,22,.86) 42%,rgba(5,11,22,.55) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(5,11,22,0) 30%),url(assets/cockpit.jpg) center 55%/cover no-repeat}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center;width:100%}
 .hero .txt{display:flex;flex-direction:column;gap:26px}
-.hero h1{font-size:clamp(46px,6.4vw,92px)}
-.hero h1 em{font-style:normal;color:var(--grn)}
+.hero h1{font-size:clamp(42px,5.2vw,74px);letter-spacing:-.03em;line-height:1.04}
 .hero .lead{font-size:18px;color:var(--muted);max-width:520px}
-.legend{display:grid;max-width:440px;border-top:1px solid var(--line);font-family:B612M,monospace;font-size:14px}
+.legend{display:grid;max-width:460px;border-top:1px solid var(--line);font-size:15px;font-weight:600}
 .legend button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid var(--line);color:var(--txt)}
-.legend button span{color:var(--cyn)}
-.legend button:hover,.legend button:focus-visible{color:var(--grn)}
+.legend button span{color:var(--cyn);font-family:B612M,monospace;font-weight:400;font-size:13px}
+.legend button:hover,.legend button:focus-visible{color:var(--cyn)}
 .legend button:focus-visible{outline:2px solid var(--cyn)}
 
-.ped{background:linear-gradient(#323B46,#232A33);border:1px solid #46515E;border-radius:6px;padding:18px;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);display:grid;gap:16px}
+.ped{background:rgba(30,37,46,.92);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:16px;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);display:grid;gap:16px}
 .ecam{background:#000;border:6px solid #15191E;border-radius:4px;padding:14px 16px 12px}
 .gauges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .gauges svg{width:100%;height:auto;display:block}
@@ -101,11 +102,6 @@ a{color:var(--cyn)}
 .h.a{left:11%}.h.b{right:11%}
 .h::before{content:"";width:62%;height:16px;border-radius:3px;background:repeating-linear-gradient(90deg,#6E767F 0 3px,#A9B0B8 3px 6px);opacity:.75}
 .h i{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:30px;height:9px;border-radius:5px 5px 0 0;background:#C8312F}
-.hint{position:absolute;left:50%;transform:translateX(-50%);font-family:B612M,monospace;font-size:11px;color:var(--amb);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;transition:opacity .4s}
-.hint>div{display:flex;flex-direction:column;align-items:center;animation:nudge 1.6s ease-in-out infinite}
-.hint svg{width:18px;height:18px}
-.hint.off{opacity:0}
-@keyframes nudge{0%,100%{transform:translateY(6px)}50%{transform:translateY(-6px)}}
 .cap{font-family:B612M,monospace;font-size:11px;color:#8E9AA7;display:flex;justify-content:space-between;gap:10px}
 @media (min-width:961px) and (max-height:900px){
   .hero{padding:84px 0 24px}
@@ -128,20 +124,22 @@ a{color:var(--cyn)}
 <section class="hero" aria-label="Introduzione">
   <div class="wrap">
     <div class="txt">
-      <p class="kick"><b>A320</b> · FNPT II MCC · LEGNANO (MI)</p>
-      <h1>Manette avanti.<br><em>Si parte.</em></h1>
-      <p class="lead">Simulatore Airbus A320 certificato per l’addestramento multi-crew. Questo sito si pilota come il vero aereo: spingi le manette e ogni scatto ti porta in una sezione.</p>
-      <div class="legend" role="group" aria-label="Sezioni del sito">
+      <p class="kick"><b>JM Aviation Training Center</b> · Legnano (MI)</p>
+      <h1>Addestramento multi-crew su Airbus A320.</h1>
+      <p class="lead">Simulatore FNPT II MCC certificato per corsi MCC e APS MCC, preparazione alle selezioni e addestramento con le procedure di compagnia.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="#contatti">Richiedi informazioni</a><a class="btn" href="#addestramento">I programmi</a></div>
+      <p class="kick" style="margin-top:10px">Naviga con le manette o scegli una sezione</p>
+      <div class="legend" role="group" aria-label="Sezioni del sito" style="margin-top:-12px">
         <button type="button" data-go="1"><span>CL</span>Il simulatore</button>
-        <button type="button" data-go="2"><span>FLX / MCT</span>Addestramento</button>
-        <button type="button" data-go="3"><span>TOGA</span>Prenota e contatti</button>
+        <button type="button" data-go="2"><span>FLX / MCT</span>Programmi</button>
+        <button type="button" data-go="3"><span>TOGA</span>Prenotazioni e contatti</button>
       </div>
     </div>
 
     <div class="ped">
       <div class="ecam" aria-hidden="true">
         <div class="gauges"><svg viewBox="0 0 120 94" id="g1"></svg><svg viewBox="0 0 120 94" id="g2"></svg></div>
-        <div class="memo"><span class="l" id="memoL">THR LVR IDLE</span><span class="r amb" id="memoR">SPINGI LE MANETTE</span></div>
+        <div class="memo"><span class="l" id="memoL">THR LVR IDLE</span><span class="r" id="memoR">SELEZIONA SEZIONE</span></div>
       </div>
       <div class="quadw">
         <div class="scale" id="scale"></div>
@@ -150,10 +148,9 @@ a{color:var(--cyn)}
           <div class="levers" id="levers" tabindex="0" role="slider" aria-label="Manette di spinta: frecce su e giù per muoverle, Invio per andare alla sezione" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="IDLE">
             <div class="lv" id="lv"><div class="h a"><i></i></div><div class="h b"><i></i></div></div>
           </div>
-          <div class="hint" id="hint"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>SPINGI</div></div>
         </div>
       </div>
-      <div class="cap"><span>ENG 1</span><span>THRUST LEVERS · trascina, oppure ↑ ↓ e Invio</span><span>ENG 2</span></div>
+      <div class="cap"><span>ENG 1</span><span>THRUST LEVERS</span><span>ENG 2</span></div>
     </div>
   </div>
 </section>
@@ -166,7 +163,7 @@ a{color:var(--cyn)}
 .simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px;align-items:center}
 .simgrid figure{margin:0;position:relative}
 .simgrid img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.simgrid figcaption{position:absolute;left:0;bottom:0;background:#000c;font-family:B612M,monospace;font-size:12px;color:var(--grn);padding:8px 12px}
+.simgrid figcaption{position:absolute;left:0;bottom:0;background:#000c;font-family:B612M,monospace;font-size:12px;color:var(--cyn);padding:8px 12px}
 .ecaml{background:#000;border:1px solid #1E252D;padding:22px 24px;font-family:B612M,monospace;font-size:15px;display:grid;gap:10px;margin-top:8px}
 .ecaml div{display:flex;gap:10px;color:var(--grn);white-space:nowrap}
 .ecaml div::after{content:"";order:1;flex:1;border-bottom:2px dotted #1F5F3A;margin-bottom:6px;min-width:12px}
@@ -179,7 +176,7 @@ a{color:var(--cyn)}
 blockquote{margin:0;background:var(--bg);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 blockquote p{font-size:22px;line-height:1.4;font-weight:600;letter-spacing:-.015em}
 blockquote footer{font-family:B612M,monospace;font-size:13px;color:var(--muted)}
-blockquote footer b{color:var(--grn);font-weight:400}
+blockquote footer b{color:var(--txt);font-weight:700}
 @media (max-width:760px){.sec{padding:80px 0}.ecaml{font-size:13px;padding:18px}blockquote{padding:28px}blockquote p{font-size:19px}}
 </style>
 
@@ -187,15 +184,15 @@ blockquote footer b{color:var(--grn);font-weight:400}
   <div class="wrap">
     <div class="simgrid">
       <figure>
-        <img src="assets/cockpit.jpg" alt="Cockpit del simulatore Airbus A320 con schermi accesi e visuale esterna" loading="lazy">
-        <figcaption>A320 · FNPT II MCC</figcaption>
+        <img src="assets/pilota.jpg" alt="Pilota durante una sessione al simulatore" loading="lazy" style="object-position:62% 40%">
+        <figcaption>MULTI-CREW · CRM · TEM</figcaption>
       </figure>
       <div class="simtxt">
-        <p class="kick"><b>CL</b> · IL SIMULATORE</p>
-        <h2>Il cockpit Airbus, a terra.</h2>
+        <p class="kick"><b>CL</b> · Il simulatore</p>
+        <h2>Il simulatore Airbus A320 FNPT II MCC.</h2>
         <p>Il nostro A320 FNPT II MCC riproduce la filosofia del cockpit Airbus, la logica dei sistemi e le procedure. È il ponte tra la scuola di volo e l’operatività in compagnia aerea.</p>
         <div class="ecaml" role="list" aria-label="Elementi dell'addestramento">
-          <div class="t"><span>TRAINING MEMO</span></div>
+          <div class="t"><span>CONTENUTI DELLE SESSIONI</span></div>
           <div role="listitem"><span>BRIEFING</span><span>STRUTTURATI</span></div>
           <div role="listitem"><span>CHECKLIST</span><span>DISCIPLINA</span></div>
           <div role="listitem"><span>CALLOUT</span><span>STANDARD</span></div>
@@ -226,10 +223,15 @@ blockquote footer b{color:var(--grn);font-weight:400}
 .prog a:hover,.prog a:focus-visible{background:#0D151F;padding-left:18px}
 .prog .n{font-family:B612M,monospace;color:var(--cyn);font-size:14px}
 .prog h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em}
-.prog .lbl{display:block;font-family:B612M,monospace;font-size:12px;color:var(--grn);margin-top:8px;letter-spacing:.04em}
+.prog .lbl{display:block;font-family:B612M,monospace;font-size:12px;color:var(--cyn);margin-top:8px;letter-spacing:.04em}
 .prog p{color:var(--muted);font-size:16px}
 .prog svg{width:26px;height:26px;color:var(--cyn);justify-self:end}
 .note{font-family:B612M,monospace;font-size:13px;color:var(--muted);margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:90px;border:1px solid var(--line)}
+.facts div{padding:30px 26px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.facts span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 .crm{position:relative;margin-top:110px;min-height:520px;display:flex;align-items:flex-end;overflow:hidden}
 .crm .ph{position:absolute;inset:0;background:url(assets/pilota.jpg) 70% 35%/cover no-repeat}
 .crm .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(4,7,11,.7) 40%,rgba(4,7,11,0) 75%),linear-gradient(0deg,var(--bg) 0%,rgba(4,7,11,0) 40%)}
@@ -240,15 +242,15 @@ blockquote footer b{color:var(--grn);font-weight:400}
   .prog a{grid-template-columns:44px minmax(0,1fr);gap:8px 16px}
   .prog a p{grid-column:2}
   .prog svg{display:none}
-  .crm .ph{opacity:.55}
+  .facts div{border-right:0;border-bottom:1px solid var(--line)}
 }
 </style>
 
 <section class="sec" id="addestramento">
   <div class="wrap">
     <div class="head">
-      <p class="kick"><b>FLX / MCT</b> · ADDESTRAMENTO</p>
-      <h2>La spinta giusta per ogni obiettivo.</h2>
+      <p class="kick"><b>FLX / MCT</b> · Programmi</p>
+      <h2>Programmi di addestramento.</h2>
       <p>Dal corso MCC certificato alla preparazione delle selezioni, fino all’addestramento con le procedure della vostra compagnia.</p>
     </div>
     <div class="prog">
@@ -260,13 +262,11 @@ blockquote footer b{color:var(--grn);font-weight:400}
     </div>
     <p class="note">TARIFFE E DISPONIBILITÀ SU RICHIESTA · PRENOTAZIONE E PAGAMENTO ONLINE</p>
 
-    <div class="crm">
-      <div class="ph" aria-hidden="true"></div>
-      <div class="in">
-        <p class="kick"><b>CRM</b> · LAVORO IN EQUIPAGGIO</p>
-        <h3>Risposte allenate sotto pressione operativa.</h3>
-        <p>Briefing, comunicazione e gestione del carico di lavoro: le competenze su cui si lavora in ogni sessione multi-crew.</p>
-      </div>
+    <div class="facts" role="list">
+      <div role="listitem"><b>2017</b><span>Anno di fondazione</span></div>
+      <div role="listitem"><b>FNPT II MCC</b><span>Simulatore Airbus A320 certificato</span></div>
+      <div role="listitem"><b>TRI</b><span>Istruttore incluso nei corsi MCC certificati</span></div>
+      <div role="listitem"><b>Online</b><span>Prenotazione, pagamento e storico sessioni</span></div>
     </div>
   </div>
 </section>
@@ -279,7 +279,7 @@ blockquote footer b{color:var(--grn);font-weight:400}
 .contact dt{font-family:B612M,monospace;font-size:13px;color:var(--cyn);padding-top:2px}
 .contact dd{margin:0}
 .form{background:var(--bg2);border:1px solid var(--line);padding:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
-.form .ttl{grid-column:1/-1;font-family:B612M,monospace;font-size:13px;color:var(--grn);border-bottom:1px solid var(--line);padding-bottom:14px}
+.form .ttl{grid-column:1/-1;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--txt);border-bottom:1px solid var(--line);padding-bottom:14px}
 .form label{display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:600;color:#C9D3DE}
 .form .full{grid-column:1/-1}
 .form input,.form select,.form textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid #2E3A47;border-radius:0;min-height:50px;background:#000;color:var(--txt);width:100%}
@@ -299,8 +299,8 @@ blockquote footer b{color:var(--grn);font-weight:400}
 <section class="sec contact" id="contatti">
   <div class="wrap">
     <div class="txt">
-      <p class="kick"><b>TOGA</b> · PRENOTA E CONTATTI</p>
-      <h2>Piena potenza. Prenota la tua sessione.</h2>
+      <p class="kick"><b>TOGA</b> · Prenotazioni e contatti</p>
+      <h2>Richiedi informazioni o prenota una sessione.</h2>
       <p>Scrivici per disponibilità, tariffe o un programma su misura: ti rispondiamo via email.</p>
       <dl>
         <dt>SEDE</dt><dd>Via Cuttica 31, 20025 Legnano (MI)</dd>
@@ -309,7 +309,7 @@ blockquote footer b{color:var(--grn);font-weight:400}
       <div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Cuttica+31+Legnano" target="_blank" rel="noopener">Come arrivare</a></div>
     </div>
     <form class="form" action="https://formsubmit.co/jacopomariatoia@gmail.com" method="POST">
-      <p class="ttl">REQUEST · RICHIESTA INFORMAZIONI</p>
+      <p class="ttl">Richiesta informazioni</p>
       <input type="hidden" name="_subject" value="Nuova richiesta dal sito fratellitoia.it">
       <input type="hidden" name="_next" value="https://fratellitoia.it/grazie.html">
       <input type="hidden" name="_template" value="table">
@@ -366,14 +366,14 @@ blockquote footer b{color:var(--grn);font-weight:400}
 <script>
 {
 const D=[
-  {k:'IDLE',y:.88,n1:19.6,sec:'#top',l:'THR LVR IDLE',r:'SPINGI LE MANETTE',amb:true},
+  {k:'IDLE',y:.88,n1:19.6,sec:'#top',l:'THR LVR IDLE',r:'SELEZIONA SEZIONE'},
   {k:'CL',y:.50,n1:84.8,sec:'#simulatore',l:'THR LVR CL',r:'→ IL SIMULATORE'},
-  {k:'FLX/MCT',y:.28,n1:92.4,sec:'#addestramento',l:'THR LVR FLX/MCT',r:'→ ADDESTRAMENTO'},
-  {k:'TOGA',y:.08,n1:99.6,sec:'#contatti',l:'THR LVR TOGA',r:'→ PRENOTA E CONTATTI'}
+  {k:'FLX/MCT',y:.28,n1:92.4,sec:'#addestramento',l:'THR LVR FLX/MCT',r:'→ PROGRAMMI'},
+  {k:'TOGA',y:.08,n1:99.6,sec:'#contatti',l:'THR LVR TOGA',r:'→ PRENOTAZIONI E CONTATTI'}
 ];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const quad=document.getElementById('quad'),lv=document.getElementById('lv'),levers=document.getElementById('levers');
-const scale=document.getElementById('scale'),hint=document.getElementById('hint');
+const scale=document.getElementById('scale');
 const memoL=document.getElementById('memoL'),memoR=document.getElementById('memoR');
 const NS='http://www.w3.org/2000/svg';
 let p=D[0].y,cur=D[0].n1,tgt=D[0].n1,goT=null,tween=0,touched=false,drag=false;
@@ -381,7 +381,7 @@ let p=D[0].y,cur=D[0].n1,tgt=D[0].n1,goT=null,tween=0,touched=false,drag=false;
 const labels=D.map((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d.k;b.style.top=(d.y*100)+'%';b.addEventListener('click',()=>go(i,true));scale.appendChild(b);return b});
 const ath=document.createElement('span');ath.className='athr';ath.textContent='A/THR';ath.style.top=(D[1].y*100+5)+'%';ath.style.height=((D[0].y-D[1].y)*100-10)+'%';scale.appendChild(ath);
 D.forEach(d=>{const t=document.createElement('div');t.className='tick';t.style.top=(d.y*100)+'%';quad.insertBefore(t,quad.firstChild)});
-hint.style.top=(D[0].y*100-30)+'%';
+
 
 function pt(a,r){const t=a*Math.PI/180;return[60+r*Math.cos(t),56+r*Math.sin(t)]}
 function ang(v){return 150+240*Math.min(v,110)/110}
@@ -409,7 +409,7 @@ function render(){
   memoL.textContent=d.l;memoR.textContent=d.r;memoR.classList.toggle('amb',!!d.amb);
   levers.setAttribute('aria-valuenow',i);levers.setAttribute('aria-valuetext',d.k+', '+d.r.replace('→ ',''));
 }
-function touch(){if(!touched){touched=true;hint.classList.add('off')}}
+function touch(){touched=true}
 function go(i,nav){
   touch();clearTimeout(goT);cancelAnimationFrame(tween);
   const from=p,to=D[i].y,t0=performance.now(),dur=RM?0:380;
