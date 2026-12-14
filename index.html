@@ -125,6 +125,21 @@ a{color:var(--cyn)}
   .k{width:21%;margin-left:-10.5%;height:40px;top:-20px}
 }
 
+
+/* Airbus overhead push-buttons */
+.ab{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:9px;min-width:210px;padding:12px 22px 14px;background:linear-gradient(180deg,#5A6C7D,#4A5A6A);border:1px solid #2C3843;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.45);text-decoration:none;cursor:pointer}
+.ab::before,.ab::after{content:"";position:absolute;top:7px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9AA6B2,#3C4753);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.ab::before{left:7px}.ab::after{right:7px}
+.ab-l{text-align:center;font:800 11.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.ab-b{width:92px;height:66px;padding:6px;display:grid;grid-template-rows:1fr 1fr;gap:4px;border-radius:5px;background:linear-gradient(#41474E,#1F2327);border:2px solid #121518;box-shadow:0 4px 0 #0C0E10,inset 0 1px 0 rgba(255,255,255,.14);transition:transform .07s,box-shadow .07s}
+.ab-b span{display:grid;place-items:center;border-radius:2px;background:#07090B;box-shadow:inset 0 1px 3px #000;font:700 12px B612M,monospace;letter-spacing:.06em;color:#262D34;transition:color .15s,text-shadow .15s}
+.ab .t.g{color:#3DDC84;text-shadow:0 0 7px rgba(61,220,132,.75)}
+.ab .t.w{color:#F4F7FA;text-shadow:0 0 7px rgba(255,255,255,.55)}
+.ab:hover .d,.ab:focus-visible .d{color:#4DB3F2;text-shadow:0 0 9px rgba(77,179,242,.9)}
+.ab:active .ab-b{transform:translateY(3px);box-shadow:0 1px 0 #0C0E10,inset 0 1px 0 rgba(255,255,255,.1)}
+.ab:focus-visible{outline:2px solid var(--cyn);outline-offset:3px}
+@media (max-width:960px){.hero .ctas .ab{flex:1 1 150px;min-width:0}}
+
 /* cockpit push-buttons */
 .pb{display:inline-flex;flex-direction:column;align-items:stretch;min-width:190px;background:linear-gradient(#323A44,#1C2229);border:1px solid #4B5663;border-radius:3px;box-shadow:0 3px 0 #090C10,inset 0 1px 0 rgba(255,255,255,.1);color:#EEF2F7;text-decoration:none;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:0;transition:transform .08s,box-shadow .08s}
 .pb .lg{padding:12px 18px 8px;text-align:center}
@@ -146,7 +161,10 @@ a{color:var(--cyn)}
       <p class="kick"><b>JM Aviation Training Center</b> · Legnano (MI)</p>
       <h1>Addestramento multi-crew su Airbus A320.</h1>
       <p class="lead">Simulatore FNPT II MCC certificato per corsi MCC e APS MCC, preparazione alle selezioni e addestramento con le procedure di compagnia.</p>
-      <div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap"><a class="pb lit" href="#contatti"><span class="lg">Richiedi informazioni</span><span class="lt">BOOK</span></a><a class="pb" href="#addestramento"><span class="lg">I programmi</span><span class="lt">SELECT</span></a></div>
+      <div class="ctas" style="display:flex;gap:16px;flex-wrap:wrap">
+        <a class="ab" href="#contatti"><span class="ab-l">Richiedi informazioni</span><span class="ab-b"><span class="t g">BOOK</span><span class="d">ON</span></span></a>
+        <a class="ab" href="#addestramento"><span class="ab-l">I programmi</span><span class="ab-b"><span class="t w">SELECT</span><span class="d">ON</span></span></a>
+      </div>
       <p class="kick navk" style="margin-top:10px">Naviga con le manette o scegli una sezione</p>
       <div class="legend" role="group" aria-label="Sezioni del sito" style="margin-top:-12px">
         <button type="button" data-go="1"><span>CRZ</span>Il simulatore</button>
